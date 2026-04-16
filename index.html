@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>استمارة تشخيص مسامية الشعر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7f1ea;
+        --surface: #fffaf4;
+        --surface-soft: #f5ece3;
+        --text: #4a3b31;
+        --text-muted: #8b7768;
+        --primary: #b68562;
+        --primary-soft: #dcbca2;
+        --accent-low: #ceb095;
+        --accent-mid: #9cae8a;
+        --accent-high: #c08a73;
+        --border: rgba(120, 95, 75, 0.2);
+        --shadow: 0 16px 32px rgba(88, 62, 41, 0.13);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Cairo", sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at 85% 15%, #efe4d8 0%, transparent 44%),
+          radial-gradient(circle at 20% 80%, #f3e9df 0%, transparent 42%), var(--bg);
+      }
+
+      .container {
+        width: min(1000px, 92%);
+        margin: 2rem auto 3rem;
+      }
+
+      .hero {
+        background: linear-gradient(150deg, rgba(214, 188, 164, 0.55), rgba(255, 248, 240, 0.7));
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 1.4rem 1.4rem 1.2rem;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(8px);
+      }
+
+      .hero h1 {
+        margin: 0 0 0.6rem;
+        font-size: clamp(1.4rem, 2.5vw, 2rem);
+      }
+
+      .hero-image {
+        width: 100%;
+        height: auto;
+        border-radius: 16px;
+        display: block;
+        margin-bottom: 1rem;
+        border: 1px solid var(--border);
+        box-shadow: 0 12px 24px rgba(88, 62, 41, 0.15);
+      }
+
+      .hero p {
+        margin: 0;
+        color: var(--text-muted);
+        line-height: 1.8;
+      }
+
+      .instructions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 0.75rem;
+        margin-top: 1rem;
+      }
+
+      .chip {
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.75);
+        padding: 0.6rem 0.9rem;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+      }
+
+      form {
+        margin-top: 1.2rem;
+      }
+
+      .question-card {
+        border: 1px solid var(--border);
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(250, 242, 234, 0.85));
+        border-radius: 16px;
+        padding: 1rem;
+        margin-bottom: 0.9rem;
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.2);
+      }
+
+      .question-title {
+        margin: 0 0 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.06rem;
+      }
+
+      .options {
+        display: grid;
+        gap: 0.6rem;
+      }
+
+      .option {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+        transition: 0.2s ease;
+      }
+
+      .option:hover {
+        border-color: rgba(182, 133, 98, 0.6);
+        transform: translateY(-1px);
+      }
+
+      .option input {
+        display: none;
+      }
+
+      .option label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        cursor: pointer;
+        padding: 0.7rem 0.85rem;
+      }
+
+      .option small {
+        color: var(--text-muted);
+      }
+
+      .option input:checked + label {
+        background: linear-gradient(120deg, rgba(182, 133, 98, 0.23), rgba(206, 176, 149, 0.3));
+        border-radius: 11px;
+      }
+
+      .actions {
+        margin-top: 1.2rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.7rem;
+      }
+
+      button {
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        font-family: inherit;
+        font-weight: 700;
+        transition: 0.2s ease;
+      }
+
+      .submit-btn {
+        background: linear-gradient(120deg, var(--primary), var(--accent-low));
+        color: #fffaf6;
+        padding: 0.75rem 1.2rem;
+      }
+
+      .submit-btn:hover {
+        filter: brightness(1.08);
+      }
+
+      .reset-btn {
+        background: #e9ddd0;
+        color: #5a4638;
+        padding: 0.75rem 1rem;
+      }
+
+      .result {
+        margin-top: 1rem;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: var(--surface-soft);
+        padding: 1rem;
+        display: none;
+      }
+
+      .result.show {
+        display: block;
+        animation: fadeUp 0.35s ease;
+      }
+
+      .result-header {
+        display: flex;
+        align-items: center;
+        gap: 0.65rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .result-header h2 {
+        margin: 0;
+        font-size: 1.2rem;
+      }
+
+      .score {
+        font-size: 1.06rem;
+        margin: 0.3rem 0 0.6rem;
+      }
+
+      .type-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        border-radius: 999px;
+        padding: 0.3rem 0.8rem;
+        font-weight: 700;
+      }
+
+      .type-low {
+        background: rgba(206, 176, 149, 0.32);
+        color: #6f503b;
+      }
+
+      .type-medium {
+        background: rgba(156, 174, 138, 0.3);
+        color: #3f5132;
+      }
+
+      .type-high {
+        background: rgba(192, 138, 115, 0.3);
+        color: #6b3d2c;
+      }
+
+      .help {
+        color: #a1644f;
+        margin-top: 0.8rem;
+        display: none;
+      }
+
+      .help.show {
+        display: block;
+      }
+
+      .social-cta {
+        margin-top: 1.1rem;
+        display: flex;
+        justify-content: center;
+      }
+
+      .instagram-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        text-decoration: none;
+        padding: 0.62rem 1.15rem;
+        border-radius: 999px;
+        border: 1px solid rgba(120, 95, 75, 0.35);
+        color: #5e4839;
+        background: rgba(255, 255, 255, 0.55);
+        font-weight: 700;
+        letter-spacing: 0.2px;
+        transition: all 0.2s ease;
+      }
+
+      .instagram-btn svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        fill: none;
+      }
+
+      .instagram-btn:hover {
+        background: #fffdf9;
+        transform: translateY(-1px);
+        box-shadow: 0 8px 18px rgba(88, 62, 41, 0.13);
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .hero,
+        .question-card,
+        .result {
+          padding: 0.85rem;
+        }
+
+        .option label {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.25rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <section class="hero">
+        <img
+          class="hero-image"
+          src="file:///C:/Users/nouha/.cursor/projects/c-Users-nouha-OneDrive-Bureau-free-hair-form/assets/c__Users_nouha_OneDrive_Bureau_free_hair_form_______________________.png"
+          alt="اكتشفي نوع مسامية شعرك"
+        />
+        <h1>استمارة تشخيص مسامية الشعر</h1>
+        <p>
+          أجيبي عن الأسئلة التالية لاكتشاف مستوى مسامية شعرك. كل إجابة لها نقاط محددة، وفي النهاية
+          ستحصلين على النتيجة مع تفسير مختصر.
+        </p>
+        <div class="instructions">
+          <div class="chip">اختاري إجابة واحدة لكل سؤال</div>
+          <div class="chip">النقاط تتراوح بين 1 و 3 لكل إجابة</div>
+          <div class="chip">النتيجة النهائية تحدد نوع المسامية</div>
+        </div>
+      </section>
+
+      <form id="quizForm"></form>
+
+      <div class="actions">
+        <button class="submit-btn" id="submitBtn" type="button">احسبي النتيجة</button>
+        <button class="reset-btn" id="resetBtn" type="button">إعادة التعيين</button>
+      </div>
+
+      <p id="helpText" class="help">يرجى الإجابة على جميع الأسئلة قبل حساب النتيجة.</p>
+
+      <section id="resultBox" class="result" aria-live="polite">
+        <div class="result-header">
+          <h2>نتيجة التشخيص</h2>
+        </div>
+        <p class="score" id="scoreText"></p>
+        <p id="typeBadge" class="type-badge"></p>
+        <p id="descText"></p>
+      </section>
+
+      <div class="social-cta">
+        <a
+          class="instagram-btn"
+          href="https://www.instagram.com/kenza__abdelhamid/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect>
+            <circle cx="12" cy="12" r="3.75"></circle>
+            <circle cx="17.2" cy="6.8" r="0.9"></circle>
+          </svg>
+          تابعي حسابنا على Instagram
+        </a>
+      </div>
+    </div>
+
+    <script>
+      const questions = [
+        {
+          id: "q1",
+          text: "كيف يتفاعل شعرك مع الماء عند غسله؟",
+          options: [
+            { text: "يستغرق وقتًا طويلاً ليتبلل", points: 1 },
+            { text: "يتبلل بشكل طبيعي", points: 2 },
+            { text: "يتبلل بسرعة كبيرة", points: 3 }
+          ]
+        },
+        {
+          id: "q2",
+          text: "كم من الوقت يحتاج شعرك ليجف؟",
+          options: [
+            { text: "وقت طويل جدًا (ساعات طويلة)", points: 1 },
+            { text: "وقت متوسط", points: 2 },
+            { text: "يجف بسرعة", points: 3 }
+          ]
+        },
+        {
+          id: "q3",
+          text: "كيف يمتص شعرك الزيوت أو المنتجات؟",
+          options: [
+            { text: "يبقى المنتج على السطح ولا يُمتص بسهولة", points: 1 },
+            { text: "يمتص بشكل متوازن", points: 2 },
+            { text: "يمتص بسرعة كبيرة", points: 3 }
+          ]
+        },
+        {
+          id: "q4",
+          text: "كيف يبدو شعرك بعد الترطيب؟",
+          options: [
+            { text: "يبقى دهني/ثقيل", points: 1 },
+            { text: "طبيعي ومتوازن", points: 2 },
+            { text: "يحتاج ترطيب متكرر بسرعة", points: 3 }
+          ]
+        },
+        {
+          id: "q5",
+          text: "هل شعرك عرضة للهيشان والتجعد؟",
+          options: [
+            { text: "نادرًا", points: 1 },
+            { text: "أحيانًا", points: 2 },
+            { text: "كثيرًا", points: 3 }
+          ]
+        },
+        {
+          id: "q6",
+          text: "كيف يتفاعل شعرك مع الحرارة أو الصبغات؟",
+          options: [
+            { text: "لا يتأثر بسهولة", points: 1 },
+            { text: "يتأثر بشكل متوسط", points: 2 },
+            { text: "يتلف بسرعة", points: 3 }
+          ]
+        },
+        {
+          id: "q7",
+          text: "اختبار اللمس (تمرير اليد على الشعرة):",
+          options: [
+            { text: "ناعمة جدًا ومغلقة", points: 1 },
+            { text: "طبيعية", points: 2 },
+            { text: "خشنة أو بها نتوءات", points: 3 }
+          ]
+        }
+      ];
+
+      const quizForm = document.getElementById("quizForm");
+      const submitBtn = document.getElementById("submitBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const resultBox = document.getElementById("resultBox");
+      const scoreText = document.getElementById("scoreText");
+      const typeBadge = document.getElementById("typeBadge");
+      const descText = document.getElementById("descText");
+      const helpText = document.getElementById("helpText");
+
+      function renderQuestions() {
+        quizForm.innerHTML = questions
+          .map(
+            (q, idx) => `
+            <article class="question-card">
+              <h3 class="question-title">
+                ${idx + 1}. ${q.text}
+              </h3>
+              <div class="options">
+                ${q.options
+                  .map(
+                    (op, opIdx) => `
+                    <div class="option">
+                      <input type="radio" name="${q.id}" id="${q.id}-${opIdx}" value="${op.points}" />
+                      <label for="${q.id}-${opIdx}">
+                        <span>${String.fromCharCode(1571 + opIdx)}. ${op.text}</span>
+                        <small>${op.points} نقطة</small>
+                      </label>
+                    </div>
+                  `
+                  )
+                  .join("")}
+              </div>
+            </article>
+          `
+          )
+          .join("");
+      }
+
+      function evaluateScore(total) {
+        if (total >= 7 && total <= 11) {
+          return {
+            label: "مسامية منخفضة",
+            className: "type-low",
+            description:
+              "الشعر لا يمتص المنتجات بسهولة، لذلك يفضل استخدام منتجات خفيفة مع حرارة بسيطة لتحسين الامتصاص."
+          };
+        }
+
+        if (total >= 12 && total <= 16) {
+          return {
+            label: "مسامية متوسطة",
+            className: "type-medium",
+            description: "شعر متوازن ويتقبل أغلب المنتجات بسهولة، حافظي على روتين ترطيب منتظم."
+          };
+        }
+
+        return {
+          label: "مسامية مرتفعة",
+          className: "type-high",
+          description:
+            "يمتص الترطيب بسرعة لكنه يفقده بسرعة أيضًا، لذلك يحتاج عناية مكثفة وترطيب مستمر مع منتجات غنية."
+        };
+      }
+
+      function calculate() {
+        let total = 0;
+        for (const q of questions) {
+          const selected = quizForm.querySelector(`input[name="${q.id}"]:checked`);
+          if (!selected) {
+            helpText.classList.add("show");
+            resultBox.classList.remove("show");
+            return;
+          }
+          total += Number(selected.value);
+        }
+
+        helpText.classList.remove("show");
+        const result = evaluateScore(total);
+
+        scoreText.textContent = `مجموع النقاط: ${total} من 21`;
+        typeBadge.className = `type-badge ${result.className}`;
+        typeBadge.textContent = result.label;
+        descText.textContent = result.description;
+        resultBox.classList.add("show");
+      }
+
+      function resetQuiz() {
+        quizForm.reset();
+        resultBox.classList.remove("show");
+        helpText.classList.remove("show");
+      }
+
+      submitBtn.addEventListener("click", calculate);
+      resetBtn.addEventListener("click", resetQuiz);
+
+      renderQuestions();
+    </script>
+  </body>
+</html>
